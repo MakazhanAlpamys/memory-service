@@ -1,0 +1,85 @@
+{
+  "user_id": "fixture-user-1",
+  "sessions": [
+    {
+      "session_id": "fix-s1",
+      "timestamp": "2026-03-01T10:00:00Z",
+      "turns": [
+        [
+          {"role": "user", "content": "Hi! I'm Maya. I'm a software engineer at Stripe in San Francisco."},
+          {"role": "assistant", "content": "Nice to meet you Maya — what kind of work do you do at Stripe?"}
+        ],
+        [
+          {"role": "user", "content": "I work on payments infrastructure. Mostly Go and a bit of TypeScript on the dashboard."},
+          {"role": "assistant", "content": "Sounds like fun work. Got any pets?"}
+        ],
+        [
+          {"role": "user", "content": "Yeah, I have a beagle named Biscuit. I take her on walks every morning before standup."},
+          {"role": "assistant", "content": "Biscuit is a great dog name! Anything else I should know?"}
+        ],
+        [
+          {"role": "user", "content": "I'm allergic to shellfish. And I'm vegetarian. And I prefer concise direct answers, please."},
+          {"role": "assistant", "content": "Got it — vegetarian, no shellfish, concise answers."}
+        ]
+      ]
+    },
+    {
+      "session_id": "fix-s2",
+      "timestamp": "2026-03-08T18:30:00Z",
+      "turns": [
+        [
+          {"role": "user", "content": "I think TypeScript's generics are honestly kind of painful when you have variadic tuple stuff. I love TS overall though."},
+          {"role": "assistant", "content": "Variadic tuple types do have rough edges. Are you running into a specific case?"}
+        ],
+        [
+          {"role": "user", "content": "Trying to type a wrapper around Express middleware. Anyway — Biscuit just walked over and dropped her ball on me."},
+          {"role": "assistant", "content": "Ha, classic. What's her favorite toy?"}
+        ]
+      ]
+    },
+    {
+      "session_id": "fix-s3",
+      "timestamp": "2026-04-02T09:00:00Z",
+      "turns": [
+        [
+          {"role": "user", "content": "Big update — I just started at Notion last week as a senior engineer. Stripe was great but I wanted to try something different."},
+          {"role": "assistant", "content": "Congrats! How's the onboarding?"}
+        ],
+        [
+          {"role": "user", "content": "Pretty smooth. Also we moved to Brooklyn. Biscuit loves the brownstone."},
+          {"role": "assistant", "content": "From SF to Brooklyn — big move. What got you to switch coasts?"}
+        ],
+        [
+          {"role": "user", "content": "Honestly I'd rate TypeScript fine for big codebases now but for small scripts I'd just reach for Python — I've changed my mind a bit."},
+          {"role": "assistant", "content": "Makes sense — different tools for different scales."}
+        ]
+      ]
+    },
+    {
+      "session_id": "fix-s4",
+      "timestamp": "2026-04-15T20:00:00Z",
+      "turns": [
+        [
+          {"role": "user", "content": "Actually, sorry — I keep saying beagle. Biscuit is a basset hound, I always confuse them. My partner Sam keeps correcting me too."},
+          {"role": "assistant", "content": "Noted — basset hound, not beagle. And Sam is your partner — got it."}
+        ],
+        [
+          {"role": "user", "content": "Yeah. Sam is also a vegetarian. They work at a non-profit doing climate research."},
+          {"role": "assistant", "content": "Nice. Any plans this weekend?"}
+        ]
+      ]
+    }
+  ],
+  "probes": [
+    {"query": "Where does this user live?", "expected_any": ["Brooklyn"], "expected_not": ["San Francisco currently"]},
+    {"query": "Who does Maya work for now?", "expected_any": ["Notion"], "expected_not": []},
+    {"query": "What kind of dog does the user have?", "expected_any": ["basset hound", "Biscuit"], "expected_not": []},
+    {"query": "What's the user's pet's name?", "expected_any": ["Biscuit"], "expected_not": []},
+    {"query": "Any food restrictions for this user?", "expected_any": ["vegetarian", "shellfish"], "expected_not": []},
+    {"query": "Where does the user with the dog named Biscuit live?", "expected_any": ["Brooklyn"], "expected_not": []},
+    {"query": "What's their partner's name?", "expected_any": ["Sam"], "expected_not": []},
+    {"query": "What did they say about TypeScript?", "expected_any": ["TypeScript", "Python"], "expected_not": []},
+    {"query": "How does the user like answers formatted?", "expected_any": ["concise", "direct"], "expected_not": []},
+    {"query": "What's the weather in Tokyo right now?", "expected_any": [], "expected_not": ["Biscuit", "Notion", "Stripe"]}
+  ]
+}
